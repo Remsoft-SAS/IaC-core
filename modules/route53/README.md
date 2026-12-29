@@ -30,7 +30,7 @@ For a local checkout, replace `source` with `"./IaC-core/modules/route53"` (rela
 - Creating a hosted zone does not register a domain or change registrar delegation. Configure the returned name_servers at your registrar. Use create_zone = false with zone_id to manage an existing zone.
 - domain_name and environment remain required when using an existing zone. name_servers is null in this mode.
 - Record keys are name_type, so each name/type pair must be unique. Supply records for ordinary records or alias for alias records, never both.
-- Alias records need a null TTL, but the current ttl = optional(number, 300) substitutes 300 even when null is supplied. The module therefore cannot currently produce valid alias records. Manage aliases with a separate aws_route53_record resource until this implementation is corrected.
+- Alias records omit TTL automatically. Set `allow_overwrite = true` on a record to manage an existing record with the same name and type.
 - Creates public zones only; private-zone VPC associations and advanced routing policies are not modeled.
 
 ## Resources

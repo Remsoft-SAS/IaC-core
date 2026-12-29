@@ -25,10 +25,11 @@ variable "zone_id" {
 variable "records" {
   description = "List of records to create"
   type = list(object({
-    name    = string
-    type    = string
-    ttl     = optional(number, 300)
-    records = optional(list(string), null)
+    name            = string
+    type            = string
+    ttl             = optional(number, 300)
+    records         = optional(list(string), null)
+    allow_overwrite = optional(bool, false)
     alias = optional(object({
       name                   = string
       zone_id                = string
